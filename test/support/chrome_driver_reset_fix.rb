@@ -20,17 +20,17 @@ module ChromeDriverResetOriginFix
     begin
       clear_storage unless uniform_storage_clear?
       origin = current_url
-      @browser.navigate.to('about:blank')
+      @browser.navigate.to("about:blank")
       wait_for_empty_page(timer)
     rescue *unhandled_alert_errors
       accept_unhandled_reset_alert
       retry
     end
 
-    return if origin.nil? || origin.start_with?('about:')
+    return if origin.nil? || origin.start_with?("about:")
 
     uri = URI(origin)
-    execute_cdp('Storage.clearDataForOrigin',
+    execute_cdp("Storage.clearDataForOrigin",
                 origin: "#{uri.scheme}://#{uri.host}:#{uri.port}",
                 storageTypes: storage_types_to_clear)
   end
