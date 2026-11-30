@@ -21,6 +21,7 @@ Capybara.register_driver :root_headless_chrome do |app|
 end # register_driver
 
 require "support/with_clues"
+require "support/chrome_driver_reset_fix"
 
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   include TestSupport::WithClues
