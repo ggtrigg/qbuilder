@@ -111,6 +111,15 @@ class ResponsesFlowTest < BrowserSystemTestCase
     assert_selector "h1", text: "New Questionnaire"
     fill_in "Title", with: title
     click_on "Add questions"
+    # Turbo form submission is async; wait for the questionnaire to be created
+    questionnaire = nil
+    10.times do
+      questionnaire = Questionnaire.find_by(title: title)
+      break if questionnaire
+      sleep 0.5
+    end
+    raise "Questionnaire '#{title}' was not created" if questionnaire.nil?
+    visit questionnaire_path(questionnaire)
     assert_selector "h1", text: title
     assert_selector "button", text: "Questions"
     click_on "Questions"
