@@ -107,8 +107,8 @@ class ResponsesFlowTest < BrowserSystemTestCase
 
     # Create questionnaire
     title = "My Questionnaire #{SecureRandom.hex(4)}"
-    visit questionnaires_url
-    click_on "New Questionnaire"
+    visit new_questionnaire_path
+    assert_selector "h1", text: "New Questionnaire"
     fill_in "Title", with: title
     click_on "Add questions"
     assert_selector "h1", text: title
