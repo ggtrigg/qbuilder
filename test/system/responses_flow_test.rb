@@ -112,6 +112,8 @@ class ResponsesFlowTest < BrowserSystemTestCase
     click_on "New Questionnaire"
     fill_in "Title", with: title
     click_on "Add questions"
+    assert_selector "h1", text: title
+    assert_selector "button", text: "Questions"
     click_on "Questions"
     click_on "Add Question"
     fill_in "Question text", with: "Test question?"
